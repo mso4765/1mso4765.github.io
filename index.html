@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Hashi Bridges</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1018">
+</head>
+
+<body>
+
+<!-- ===== MENU ===== -->
+<div id="menu">
+  <h1>HASHI BRIDGES</h1>
+
+  <button class="menu-btn" data-diff="easy">쉬움 · EASY</button>
+  <button class="menu-btn" data-diff="normal">보통 · NORMAL</button>
+  <button class="menu-btn" data-diff="hard">어려움 · HARD</button>
+  <button class="menu-btn" data-diff="expert">전문가 · EXPERT</button>
+
+  <div class="footer">© Hashi Puzzle</div>
+</div>
+
+<!-- ===== GAME ===== -->
+<div id="game" class="hidden">
+  <div class="top-bar">
+    <button id="btnBack">←</button>
+    <div id="diffText">-</div>
+  </div>
+
+  <canvas id="board"></canvas>
+
+  <div id="statusText" class="status">-</div>
+
+  <div class="controls">
+    <button id="btnNew">New</button>
+    <button id="btnReset">Reset</button>
+    <button id="btnCheck">Check</button>
+    <button id="btnShow">Show Answer</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+const menu = document.getElementById("menu");
+const game = document.getElementById("game");
+const back = document.getElementById("btnBack");
+
+document.querySelectorAll(".menu-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    menu.classList.add("hidden");
+    game.classList.remove("hidden");
+    generatePuzzle(btn.dataset.diff);
+  });
+});
+
+back.addEventListener("click", () => {
+  game.classList.add("hidden");
+  menu.classList.remove("hidden");
+});
+
+// ✅ Service Worker 등록 (반드시 body 안에서)
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
+</script>
+
+</body>
+</html>

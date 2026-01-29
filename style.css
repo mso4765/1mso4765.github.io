@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0a1018;
+  color: #e8f0ff;
+  font-family: system-ui, sans-serif;
+}
+
+/* ---------- MENU ---------- */
+#menu {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+#menu h1 {
+  margin-bottom: 24px;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.menu-btn {
+  width: 240px;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 2px solid rgba(160,200,255,0.4);
+  background: transparent;
+  color: #e8f0ff;
+}
+
+.menu-btn:active {
+  background: rgba(160,200,255,0.15);
+}
+
+.footer {
+  margin-top: 32px;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+/* ---------- GAME ---------- */
+.hidden { display: none; }
+
+#game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+}
+
+.top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+#btnBack {
+  font-size: 18px;
+  background: none;
+  border: none;
+  color: #e8f0ff;
+}
+
+#diffText {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ---------- CANVAS ---------- */
+#board {
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 1 / 1;
+  background: #0b1320;
+  border-radius: 12px;
+}
+
+/* ---------- STATUS ---------- */
+.status {
+  margin: 6px 0;
+  font-size: 14px;
+  min-height: 18px;
+  opacity: 0.85;
+}
+
+/* ---------- CONTROLS ---------- */
+.controls {
+  width: 100%;
+  max-width: 720px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.controls button {
+  padding: 10px 0;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(160,200,255,0.35);
+  background: transparent;
+  color: #e8f0ff;
+}
+
+.controls button:active {
+  background: rgba(160,200,255,0.15);
+}
